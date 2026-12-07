@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Ankur Meshram – Bioinformatician, Computational Biologist and Bioinformatics Tools Developer" />
+    <title>Ankur Meshram | Bioinformatician &amp; Computational Biologist</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+
+        body { display: flex; min-height: 100vh; background: #f5f6fa; color: #2f3640; }
+
+        /* ---------- Sidebar ---------- */
+        .sidebar {
+            width: 25%; min-width: 260px; background: #2f3640; color: #fff; padding: 20px;
+            display: flex; flex-direction: column; align-items: center;
+            position: sticky; top: 0; height: 100vh; overflow-y: auto;
+        }
+        .sidebar img {
+            width: 120px; height: 120px; border-radius: 50%; object-fit: cover;
+            margin-bottom: 20px; border: 3px solid #00a8ff; transition: transform .3s;
+        }
+        .sidebar img:hover { transform: scale(1.05); }
+        .sidebar h2 { margin-bottom: 10px; text-align: center; }
+        .sidebar h3 { color: #00a8ff; text-align: center; margin-bottom: 15px; font-size: 1rem; }
+        .sidebar p { text-align: justify; font-size: 14px; margin-bottom: 20px; line-height: 1.5; }
+        .contact-info { text-align: center; margin-bottom: 20px; }
+        .contact-info p { text-align: center; margin: 5px 0; word-break: break-word; }
+        .sidebar button {
+            background: #00a8ff; color: #fff; padding: 10px 20px; border: none; cursor: pointer;
+            border-radius: 5px; margin-bottom: 20px; transition: background .3s;
+        }
+        .sidebar button:hover { background: #0097e6; }
+        .social { margin-top: auto; text-align: center; }
+        .social a { color: #00a8ff; font-size: 20px; margin: 0 10px; text-decoration: none; transition: color .3s; }
+        .social a:hover { color: #fff; }
+
+        /* ---------- Main ---------- */
+        .main { width: 75%; padding: 20px; }
+        .navbar { display: flex; flex-wrap: wrap; gap: 14px 40px; padding: 0 10px 10px; }
+        .navbar a { text-decoration: none; color: #2f3640; font-weight: bold; position: relative; }
+        .navbar a.active { color: #00a8ff; }
+        .navbar a::after {
+            content: ''; position: absolute; left: 0; bottom: -2px; width: 0; height: 2px;
+            background: #00a8ff; transition: width .3s;
+        }
+        .navbar a:hover::after { width: 100%; }
+        .main hr { margin-bottom: 20px; border: 0; border-top: 1px solid #dcdde1; }
+
+        .section { display: none; animation: fadeIn .5s ease-in-out; padding: 1rem; }
+        .section.active { display: block; }
+        .section > h2 { font-size: 1.5rem; margin-bottom: 1rem; }
+        .main h3 { margin-bottom: 1rem; color: #333; border-bottom: 2px solid #00796b; display: inline-block; }
+
+        /* ---------- Profile ---------- */
+        .profile-quote {
+            background: #e3f2fd; border-left: 5px solid #1976d2; padding: 1rem 1.5rem; margin: 1.5rem 0;
+            font-style: italic; border-radius: 8px; transition: background .3s;
+        }
+        .profile-quote:hover { background: #b2ebf2; }
+        .profile-quote p { font-size: 1.1rem; }
+        .profile-quote footer { margin-top: .5rem; text-align: right; font-weight: bold; color: #00796b; }
+
+        #about-me p {
+            background: #f0f4c3; padding: 1rem; border-radius: 8px; text-align: justify; line-height: 1.55;
+            box-shadow: inset 0 0 10px rgba(0,0,0,.05); margin-bottom: .8rem;
+        }
+        .sub-block { margin-top: 1.8rem; }
+        .sub-block ul { list-style: none; padding-left: 1rem; }
+        .sub-block li { padding: .25rem 0; position: relative; line-height: 1.45; }
+        .sub-block li::before { content: "🎯"; position: absolute; left: -1.5rem; }
+        .sub-block li.cert::before { content: "🎓"; }
+        .sub-block li.lang::before { content: "🗣️"; }
+        .sub-block li.mentor::before { content: "🤝"; }
+
+        .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; margin: 1.2rem 0; }
+        .stat {
+            background: #fff; border-top: 4px solid #00a8ff; border-radius: 10px; padding: 14px; text-align: center;
+            box-shadow: 0 4px 8px rgba(0,0,0,.06);
+        }
+        .stat b { display: block; font-size: 1.6rem; color: #0d47a1; }
+        .stat span { font-size: .85rem; color: #555; }
+
+        /* ---------- Cards ---------- */
+        .edu-entry, .exp-entry, .pub-entry {
+            background: #e3f2fd; padding: 1rem 1.5rem; border-left: 5px solid #1976d2; border-radius: 10px;
+            margin-bottom: 1.5rem; transition: transform .3s, box-shadow .3s;
+        }
+        .edu-entry:hover, .exp-entry:hover, .pub-entry:hover { transform: translateY(-4px); box-shadow: 0 8px 16px rgba(0,0,0,.15); }
+        .edu-entry h4, .exp-entry h4, .pub-entry h4 { color: #0d47a1; margin-bottom: .3rem; }
+        .edu-entry p, .exp-entry p, .pub-entry p { margin: .3rem 0; line-height: 1.5; }
+        .exp-entry ul { padding-left: 1.3rem; margin-top: .5rem; }
+        .exp-entry li { margin-bottom: .35rem; line-height: 1.45; }
+        .highlight { font-weight: bold; color: #1b5e20; }
+        .pub-entry a { color: #1976d2; font-weight: bold; text-decoration: none; }
+        .pub-entry a:hover { text-decoration: underline; }
+        .badge { display: inline-block; background: #1976d2; color: #fff; font-size: .75rem; padding: 2px 8px; border-radius: 12px; margin-left: 6px; }
+
+        /* ---------- Skills ---------- */
+        .skill-hint { color: #555; font-size: .9rem; margin-bottom: 1rem; }
+        .skill-category {
+            background: #e3f2fd; border-left: 5px solid #1976d2; border-radius: 10px; margin-bottom: 1.2rem;
+            padding: 1rem 1.5rem; cursor: pointer; transition: background .3s;
+        }
+        .skill-category:hover { background: #b2ebf2; }
+        .skill-category h3 { font-size: 1rem; color: #33691e; display: flex; align-items: center; margin-bottom: .5rem; border: 0; }
+        .skill-category h3 span { margin-right: 10px; }
+        .skill-category p, .skill-category ul { display: none; color: #424242; margin-top: .5rem; line-height: 1.5; }
+        .skill-category ul { list-style: disc; padding-left: 1.5rem; }
+        .skill-category li { margin-bottom: .4rem; }
+        .skill-category small { color: #555; }
+
+        /* ---------- Projects ---------- */
+        .sub-title { margin: 1.6rem 0 .6rem; font-size: 1.15rem; }
+        .project-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; padding: 10px 0; }
+        .project-card {
+            background: #f9f9f9; border-left: 6px solid #4CAF50; border-radius: 10px; padding: 20px;
+            box-shadow: 0 4px 8px rgba(0,0,0,.06); transition: transform .3s, box-shadow .3s;
+        }
+        .project-card:hover { transform: translateY(-5px); box-shadow: 0 8px 16px rgba(0,0,0,.15); }
+        .project-card h3 { margin-top: 0; color: #2c3e50; border: 0; display: block; }
+        .project-card p { margin: 8px 0; line-height: 1.5; }
+        .project-card .tags { font-size: .8rem; color: #00796b; font-weight: 600; }
+        .project-card a { display: inline-block; margin-top: 6px; color: #1976d2; font-weight: bold; text-decoration: none; }
+        .project-card a:hover { text-decoration: underline; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* ---------- Responsive ---------- */
+        @media (max-width: 768px) {
+            body { flex-direction: column; }
+            .sidebar, .main { width: 100%; }
+            .sidebar { position: static; height: auto; }
+            .navbar { gap: 10px 22px; }
+            .section > h2, .main h3 { font-size: 1.1rem; }
+            .profile-quote p { font-size: 1rem; }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="sidebar">
+        <img src="ankur.jpg" alt="Ankur Meshram">
+        <h2>Ankur Meshram</h2>
+        <h3>Bioinformatician | Computational Biologist | Bioinformatics Tools Developer</h3>
+        <p>Multidisciplinary Computational Biologist with expertise in NGS and multi-omics data analysis, backed by
+            research experience, hands-on computational infrastructure experience and bioinformatics software
+            development capabilities. Complemented by wet-lab experience in DNA/RNA isolation and molecular
+            diagnostics.</p>
+
+        <div class="contact-info">
+            <p>Email: meshramankur60@gmail.com</p>
+            <p>Institute: ankur23241@iiitd.ac.in</p>
+            <p>Phone: +91-9021492341</p>
+            <p>Location: Delhi, India</p>
+        </div>
+
+        <button onclick="location.href='mailto:meshramankur60@gmail.com'">Send me a message</button>
+
+        <div class="social">
+            <h4>Get Social</h4>
+            <a href="https://linkedin.com/in/ankur-meshram-4863a92ab" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+            <a href="https://github.com/ankur-3107" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
+            <a href="mailto:meshramankur60@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+        </div>
+    </div>
+
+    <div class="main">
+        <div class="navbar">
+            <a href="#" class="active" onclick="showSection('profile'); return false;">Profile</a>
+            <a href="#" onclick="showSection('experience'); return false;">Work Experience</a>
+            <a href="#" onclick="showSection('publications'); return false;">Publications</a>
+            <a href="#" onclick="showSection('projects'); return false;">Projects &amp; Software</a>
+            <a href="#" onclick="showSection('skills'); return false;">Skills</a>
+            <a href="#" onclick="showSection('education'); return false;">Education</a>
+        </div>
+        <hr>
+
+        <!-- ================= PROFILE ================= -->
+        <div id="profile" class="section active">
+            <h2>Profile</h2>
+            <blockquote class="profile-quote">
+                <p>“We cannot solve problems with the same thinking we used to create them.”</p>
+                <footer>– Albert Einstein</footer>
+            </blockquote>
+
+            <section id="about-me">
+                <h3>About Me</h3>
+                <p>Originally trained as a biotechnologist with no programming background, I accidentally stepped into
+                    the evolving world of Computational Biology — a field at the intersection of biology, mathematics,
+                    statistics and computer science. I quickly picked up coding, data analysis and computational
+                    methods, and soon developed a deep interest in this domain.</p>
+                <p>Today I work across NGS and multi-omics analysis (Illumina &amp; Nanopore), pharmacogenomics,
+                    population genetics, single-cell and spatial transcriptomics, epigenomics, cancer genomics and
+                    metagenomics. Alongside analysis, I build bioinformatics software — command-line tools, R
+                    packages, Shiny apps and web servers — and help set up HPC and automated pipeline infrastructure.</p>
+            </section>
+
+            <div class="stats">
+                <div class="stat"><b>25+</b><span>Client projects delivered</span></div>
+                <div class="stat"><b>1</b><span>Publication in Briefings in Bioinformatics</span></div>
+                <div class="stat"><b>4</b><span>Software tools &amp; web servers</span></div>
+                <div class="stat"><b>8.2</b><span>M.Tech CGPA</span></div>
+            </div>
+
+            <section class="sub-block">
+                <h3>Guidance &amp; Mentorship</h3>
+                <ul>
+                    <li class="mentor">Mentored two M.Tech student teams on Data Science in Genomics mini-projects.</li>
+                    <li class="mentor">Led hands-on training on NGS analysis, dual transcriptomics and shotgun metagenomics for interns and junior analysts.</li>
+                </ul>
+            </section>
+
+            <section class="sub-block">
+                <h3>Certifications &amp; Internship</h3>
+                <ul>
+                    <li class="cert">Case Studies in Functional Genomics – Harvard T.H. Chan School of Public Health</li>
+                    <li class="cert">Methods of Molecular Biology – St. Petersburg Polytechnic University</li>
+                    <li class="cert">Industrial Biotechnology – University of Manchester</li>
+                    <li class="cert">Internship: Biofertilizers &amp; Biopesticides Production Technology, Krishi Vigyan Kendra, Baramati</li>
+                </ul>
+            </section>
+
+            <section class="sub-block">
+                <h3>Languages &amp; Exams</h3>
+                <ul>
+                    <li class="lang">Marathi, English, Hindi (Read / Write / Speak)</li>
+                    <li>Qualified: GATE (2022), GAT-B (2023), ICAR-AIEEA (2023), CUET-PG (2023)</li>
+                </ul>
+            </section>
+
+            <section class="sub-block" id="hobbies-interests">
+                <h3>Hobbies and Interests</h3>
+                <ul>
+                    <li>Outdoor Games: Cricket, Kabaddi and Kho-Kho</li>
+                    <li>Indoor Games: Carrom and Chess</li>
+                    <li>Travelling, Reading Books, Listening Music</li>
+                </ul>
+            </section>
+        </div>
+
+        <!-- ================= EXPERIENCE ================= -->
+        <div id="experience" class="section">
+            <h2>Work Experience</h2>
+
+            <div class="exp-entry">
+                <h4>Data Manager</h4>
+                <p><strong>ICGEB, Delhi</strong></p>
+                <p>Feb 2026 – Present</p>
+                <ul>
+                    <li>Contributed to the establishment of HPC and bioinformatics infrastructure, and automated NGS analysis pipelines.</li>
+                    <li>Worked on Nanopore sequencing data analysis, pharmacogenomics, comparative population genetics and biostatistics for genomics studies.</li>
+                    <li>Curated and managed large-scale genomic datasets to support downstream research analyses.</li>
+                </ul>
+            </div>
+
+            <div class="exp-entry">
+                <h4>Bioinformatics Analyst</h4>
+                <p><strong>Centyle Biotech Pvt. Ltd.</strong></p>
+                <p>Jul 2025 – Jan 2026</p>
+                <ul>
+                    <li>Delivered 25+ client projects (transcriptomics, dual transcriptomics, WGS, 16S/18S metagenomics, viral bioinformatics, epigenomics), automated analysis workflows and participated in client scientific discussions.</li>
+                    <li>Trained junior analysts and interns, conducted hands-on training sessions, and assisted researchers and scholars with NCBI data submission and manuscript writing.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ================= PUBLICATIONS ================= -->
+        <div id="publications" class="section">
+            <h2>Publications</h2>
+            <div class="pub-entry">
+                <h4>Inferring large networks with matrix factorization to capture nonlinear dependencies among genes using sparse single-cell profiles <span class="badge">Briefings in Bioinformatics</span></h4>
+                <p>Ankur Gajendra Meshram*, Indra Prakash Jha*, Vinodh Kumar, Kedar Nath Natarajan, Vibhor Kumar</p>
+                <p><em>Briefings in Bioinformatics</em>, Volume 27, Issue 6, November 2026, bbag673 &nbsp;|&nbsp;
+                    <a href="https://doi.org/10.1093/bib/bbag673" target="_blank" rel="noopener">https://doi.org/10.1093/bib/bbag673</a></p>
+                <p><small>* Equal contribution</small></p>
+            </div>
+        </div>
+
+        <!-- ================= PROJECTS ================= -->
+        <div id="projects" class="section">
+            <h2>Projects &amp; Software</h2>
+
+            <h3 class="sub-title">Software &amp; Web Development</h3>
+            <div class="project-grid">
+                <div class="project-card">
+                    <h3><span>&#128201;</span> NIRD</h3>
+                    <p>Network Inference by Reduced Dimension — a Linux command-line tool (co-developed) for gene
+                        regulatory network inference from single-cell/bulk RNA-seq data. Uses matrix-factorisation-based
+                        dimensionality reduction and tree-based non-linear regression, supports RNA velocity, and was
+                        benchmarked by AUC against GENIE3, GRNBoost2 and others.</p>
+                    <p class="tags">Python · Linux CLI · GRN inference</p>
+                    <a href="https://github.com/ankur-3107" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a>
+                </div>
+                <div class="project-card">
+                    <h3><span>&#128300;</span> CellAtlasSearchV2</h3>
+                    <p>Web server for human and mouse single-cell, bulk and spatial transcriptomics data analysis.
+                        Contributed to front-end and back-end development.</p>
+                    <p class="tags">Web development · HTML/CSS/JS/PHP</p>
+                </div>
+                <div class="project-card">
+                    <h3><span>&#129516;</span> CellSearch (R package)</h3>
+                    <p>Companion R package extending CellAtlasSearchV2 for human and mouse single-cell and bulk RNA-seq
+                        data analysis.</p>
+                    <p class="tags">R package development</p>
+                </div>
+                <div class="project-card">
+                    <h3><span>&#127793;</span> PlantCellSearch (R Shiny app)</h3>
+                    <p>Shiny web app extending CellAtlasSearchV2 to plant (Rice &amp; Arabidopsis) transcriptomics.</p>
+                    <p class="tags">R Shiny</p>
+                </div>
+            </div>
+
+            <h3 class="sub-title">Key Analysis Projects</h3>
+            <div class="project-grid">
+                <div class="project-card">
+                    <h3><span>&#129302;</span> Somatic Mutations in Head &amp; Neck Cancer</h3>
+                    <p>Analysed somatic mutation, clinical, CNA and SV data from a TCGA/cBioPortal (MSKCC 2016) HNC
+                        cohort; profiled the mutation landscape, driver genes, TMB and mutational signatures, and ran
+                        survival and pathway-enrichment analysis.</p>
+                    <p class="tags">maftools · deconstructSigs · cBioPortal</p>
+                    <a href="https://github.com/ankur-3107" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a>
+                </div>
+                <div class="project-card">
+                    <h3><span>&#129729;</span> Spatial Transcriptomics of Human Lung</h3>
+                    <p>End-to-end 10x Visium analysis (GSE264233) using Seurat — QC, SCTransform normalization,
+                        clustering, spatial marker mapping and GO/KEGG enrichment.</p>
+                    <p class="tags">Seurat · Visium · SCTransform</p>
+                    <a href="https://github.com/ankur-3107" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a>
+                </div>
+                <div class="project-card">
+                    <h3><span>&#129516;</span> Single-Cell RNA-Seq with Scanpy</h3>
+                    <p>Analysed control vs. diseased scRNA-seq datasets (GSE142541, GSE180498) — QC, doublet detection
+                        (Scrublet), normalization, clustering, cell-type annotation and trajectory inference.</p>
+                    <p class="tags">Scanpy · Scrublet · Trajectory inference</p>
+                    <a href="https://github.com/ankur-3107" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= SKILLS ================= -->
+        <div id="skills" class="section">
+            <h2>Skills</h2>
+            <p class="skill-hint">Click a category to expand it.</p>
+
+            <div class="skill-category" onclick="toggleSkill(this)">
+                <h3><span>&#128187;</span> Programming &amp; Development</h3>
+                <p>R, Python, Linux/Bash, R Shiny, R package &amp; command-line tool development, web development
+                    (HTML/CSS/JS/PHP), workflow automation, HPC setup &amp; management.</p>
+            </div>
+
+            <div class="skill-category" onclick="toggleSkill(this)">
+                <h3><span>&#129516;</span> NGS &amp; Omics Data Analysis (Illumina &amp; Nanopore)</h3>
+                <ul>
+                    <li>QC &amp; trimming: fastqc, multiqc, fastp, cutadapt, trimmomatic, nanoqc, nanofilt, porechop</li>
+                    <li>Alignment &amp; assembly: star, hisat2, tophat, bwa-mem, bowtie2, minimap2, flye</li>
+                    <li>Quantification: salmon, kallisto, htseq, featurecounts</li>
+                    <li>Post-alignment: samtools, bcftools, picard, mosdepth</li>
+                    <li>Variant calling &amp; annotation (WGS/WES): gatk, clair3, deepvariant, nanopolish, snpeff, ensembl-vep, whatshap, sniffles</li>
+                </ul>
+            </div>
+
+            <div class="skill-category" onclick="toggleSkill(this)">
+                <h3><span>&#128202;</span> RNA-seq, scRNA-seq &amp; Spatial Transcriptomics</h3>
+                <ul>
+                    <li>Differential expression, GSEA, normalization, clustering, cell-type annotation</li>
+                    <li>Trajectory inference, RNA velocity, co-expression &amp; gene regulatory network inference, spatial mapping, dual transcriptomics</li>
+                    <li><small>DESeq2, EdgeR, limma-voom, WGCNA, clusterProfiler, GSEA, AnnotationHub, biomaRt, Scanpy, Seurat, Squidpy, scVelo, velocyto, SCENIC, GENIE3, GRNBoost2, NIRD</small></li>
+                </ul>
+            </div>
+
+            <div class="skill-category" onclick="toggleSkill(this)">
+                <h3><span>&#129504;</span> Epigenomics (ATAC-seq, ChIP-seq, CUT&amp;RUN &amp; CUT&amp;Tag)</h3>
+                <ul>
+                    <li>QC, trimming, alignment, post-alignment filtering &amp; sorting, normalization, peak calling, annotation, motif analysis, differential binding and multi-omics integration</li>
+                    <li><small>deeptools, plotfingerprint, bowtie2, bwa, samtools, picard, bedtools, bamcoverage, bamcompare, macs2, macs3, seacr, ChIPseeker, homer, DiffBind, IGV, UCSC Genome Browser</small></li>
+                </ul>
+            </div>
+
+            <div class="skill-category" onclick="toggleSkill(this)">
+                <h3><span>&#128137;</span> Pharmacogenomics</h3>
+                <ul>
+                    <li>Variant calling &amp; annotation, structural variant identification, phasing, diplotype/star-allele calling, metabolizer-phenotype prediction and association analysis</li>
+                    <li><small>clair3, deepvariant, bcftools, gatk, snpeff, ensembl-vep, whatshap, sniffles, stargazer, pypgx, aldy, ClinVar, GWAS</small></li>
+                </ul>
+            </div>
+
+            <div class="skill-category" onclick="toggleSkill(this)">
+                <h3><span>&#127758;</span> Population Genetics</h3>
+                <ul>
+                    <li>Population-database variant curation and country-wise stratification; comparative analysis against IndiGenome and malaria/dengue-endemic populations</li>
+                    <li>Consensus generation, haplotype network analysis, FST, nucleotide diversity, Tajima's D, AMOVA</li>
+                    <li><small>1kG, gnomAD, SAGE, IndiGenome</small></li>
+                </ul>
+            </div>
+
+            <div class="skill-category" onclick="toggleSkill(this)">
+                <h3><span>&#129302;</span> Cancer Genomics &amp; Biomarker Analysis</h3>
+                <ul>
+                    <li>Somatic variant calling &amp; annotation, TMB &amp; mutational signatures, CNA/SV &amp; gene-fusion analysis, driver-gene identification, survival analysis, pathway enrichment</li>
+                    <li><small>gatk mutect2, varscan2, ensembl-vep, maftools, deconstructSigs, TCGA/cBioPortal</small></li>
+                </ul>
+            </div>
+
+            <div class="skill-category" onclick="toggleSkill(this)">
+                <h3><span>&#129440;</span> Metagenomics &amp; Microbiome</h3>
+                <ul>
+                    <li><strong>16S/18S amplicon:</strong> primer removal &amp; QC, denoising, chimera removal, taxonomy, decontamination, diversity, phylogeny — qiime2, DADA2, decontam, mafft, iqtree</li>
+                    <li><strong>Shotgun (assembly-free):</strong> QC, host removal, taxonomic &amp; functional profiling — fastqc, fastp, bowtie2, kraken2, bracken, metaphlan, humann3, eggnog-mapper</li>
+                    <li><strong>Shotgun (assembly-based):</strong> assembly, binning, MAG QC, profiling — megahit, metaspades, metabat2, maxbin2, checkm, kraken2, bracken, metaphlan, humann3, eggnog-mapper</li>
+                </ul>
+            </div>
+
+            <div class="skill-category" onclick="toggleSkill(this)">
+                <h3><span>&#129514;</span> Wet-lab</h3>
+                <p>DNA/RNA isolation and molecular diagnostics.</p>
+            </div>
+        </div>
+
+        <!-- ================= EDUCATION ================= -->
+        <div id="education" class="section">
+            <h2>Education</h2>
+
+            <div class="edu-entry">
+                <h4>Indraprastha Institute of Information Technology (IIIT), New Delhi</h4>
+                <p><strong>M.Tech in Computational Biology, Aug 2023 – May 2025</strong></p>
+                <p>CGPA: <span class="highlight">8.2</span></p>
+            </div>
+
+            <div class="edu-entry">
+                <h4>Mahatma Gandhi College of Agricultural Biotechnology, Nanded (MH)</h4>
+                <p><strong>B.Tech in Biotechnology, Aug 2019 – May 2023</strong></p>
+                <p>CGPA: <span class="highlight">8.7</span></p>
+            </div>
+
+            <div class="edu-entry">
+                <h4>Lal Bahadur Shastri Science Jr. College, Bhandara (MH)</h4>
+                <p><strong>Maharashtra State Board, Pune, 2017 – 2019</strong></p>
+                <p>Percentage: <span class="highlight">66.46%</span></p>
+            </div>
+
+            <div class="edu-entry">
+                <h4>M. S. High School, Ashoknagar, Bhandara (MH)</h4>
+                <p><strong>Maharashtra State Board, Pune, 2016 – 2017</strong></p>
+                <p>Percentage: <span class="highlight">81.20%</span></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showSection(id) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.navbar a').forEach(l => l.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            const link = document.querySelector(`.navbar a[onclick^="showSection('${id}')"]`);
+            if (link) link.classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleSkill(el) {
+            el.querySelectorAll('p, ul').forEach(node => {
+                node.style.display = node.style.display === 'block' ? 'none' : 'block';
+            });
+        }
+    </script>
+</body>
+
+</html>
